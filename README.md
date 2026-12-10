@@ -1,2 +1,5 @@
-# sidetrack-ai-studios
-Sidetrack AI Studios - Kyle Hinton's studio site, rebuilt from the ChatGPT site as his own.
+# Sidetrack AI Studios
+
+Sidetrack AI Studios — the studio site of Kyle Hinton, rebuilt as a static single-page website from a late-November 2026 content snapshot of the original ChatGPT-hosted site (sidetrack-ai-studios.hintonkia152722.chatgpt.site), so the studio is owned outright and no longer depends on ChatGPT hosting. It carries the studio map and five rooms, the full 28-entry doctrine register, the working library, the Trace the Pattern reflection tool, the research catalogue, the story worlds, the Pocket Products music apps, and a locked Restricted area for the owner's gate work (placeholder only — no gate content is in this build).
+
+Note: the two novel images (Eli's approved portrait, Ely's approved moodboard) and the Master Doctrine Register Word document are still hosted on chatgpt.site and are linked externally here; they need to be re-uploaded into this repository later. The snapshot predates any changes made to the live site after late November 2026, so those updates still need to be applied.
