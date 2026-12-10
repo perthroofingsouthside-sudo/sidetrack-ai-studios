@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Help & Growth Psychology · Sidetrack AI Studios</title>
+<meta name="description" content="Sidetrack AI Studios — the creative, research and product studio of Kyle Hinton.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span>Sidetrack</span> AI Studios</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="science.html">Science</a>
+      <a href="fictional-universe.html">Fictional Universe</a>
+      <a href="spiritual.html">Spiritual</a>
+      <a href="psychology.html" aria-current="page">Psychology</a>
+      <a href="novelist.html">Novelist</a>
+      <a href="memoirs.html">Memoirs</a>
+      <a href="doctrines.html">Doctrines</a>
+      <a href="library.html">Library</a>
+      <a href="research.html">Research</a>
+      <a href="music-apps.html">Music Apps</a>
+      <a href="restricted.html">Restricted</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section>
+  <div class="wrap">
+<div class="room-panel" id="room-psychology">
+      <div class="room-head"><span class="room-no">04</span><span class="room-rule">Practical growth</span></div>
+      <h3>Self-Help &amp; Growth Psychology</h3>
+      <p>Psychology-oriented writing and tools that help visitors reflect on patterns, choices and growth without presenting them as diagnosis or therapy.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Interactive tool</span>
+          <h4>Trace the Pattern</h4>
+          <p>Experience → memory → emotion → thought → action → reflection.</p>
+          <a href="#tools">Use the tool ↓</a>
+        </article>
+        <article class="card">
+          <span class="tag">Writing</span>
+          <h4>A Human Experience</h4>
+          <p>Practical and philosophical work on contentment, discipline, balance, love and becoming.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Future tools</span>
+          <h4>Growth library</h4>
+          <p>Readable guides, worksheets and clickable documents added one at a time with clear scope and safety notes.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="tools">
+  <div class="wrap">
+    <p class="kicker">Psychology-oriented tools</p>
+    <h2>Pause. Trace. Choose.</h2>
+    <p class="lede">These tools support reflection. They do not diagnose, treat or replace professional mental-health care.</p>
+
+    <div class="tool-note"><strong>Private browser exercise.</strong> Trace the Pattern — move backward through a reaction to see what may be sitting beneath it. Your answers stay in this browser and disappear when you clear or close the page. Nothing you type here is sent anywhere.</div>
+
+    <h3>Trace the Pattern</h3>
+    <p>Experience → memory → emotion → thought → action → reflection.</p>
+
+    <form class="pattern-form" id="pattern-form">
+      <label for="p-experience">1. Experience <span class="q">What happened?</span></label>
+      <textarea id="p-experience" name="experience"></textarea>
+
+      <label for="p-memory">2. Memory <span class="q">What did it remind you of?</span></label>
+      <textarea id="p-memory" name="memory"></textarea>
+
+      <label for="p-emotion">3. Emotion <span class="q">What emotion appeared first?</span></label>
+      <textarea id="p-emotion" name="emotion"></textarea>
+
+      <label for="p-thought">4. Thought <span class="q">What thought followed?</span></label>
+      <textarea id="p-thought" name="thought"></textarea>
+
+      <label for="p-action">5. Action <span class="q">What did you do next?</span></label>
+      <textarea id="p-action" name="action"></textarea>
+
+      <label for="p-reflection">6. Reflection <span class="q">What might you choose next time?</span></label>
+      <textarea id="p-reflection" name="reflection"></textarea>
+
+      <div class="form-actions">
+        <button type="submit">Create reflection</button>
+        <button type="button" class="secondary" id="pattern-clear">Clear</button>
+      </div>
+    </form>
+
+    <div class="reflection-output" id="reflection-output" aria-live="polite">
+      <h3>Your reflection</h3>
+      <ol id="reflection-list"></ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span>Sidetrack</span> AI Studios</a>
+    <p>Created by Kyle Hinton · Perth, Western Australia</p>
+    <p>© 2026 Kyle Hinton. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+// Trace the Pattern — answers live only in this page; nothing is stored or sent.
+(function () {
+  var form = document.getElementById('pattern-form');
+  var out = document.getElementById('reflection-output');
+  var list = document.getElementById('reflection-list');
+  var clearBtn = document.getElementById('pattern-clear');
+  var steps = [
+    ['Experience', 'experience'],
+    ['Memory', 'memory'],
+    ['Emotion', 'emotion'],
+    ['Thought', 'thought'],
+    ['Action', 'action'],
+    ['Reflection', 'reflection']
+  ];
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    list.innerHTML = '';
+    var any = false;
+    steps.forEach(function (s) {
+      var v = (form.elements[s[1]].value || '').trim();
+      var li = document.createElement('li');
+      var b = document.createElement('b');
+      b.textContent = s[0] + ': ';
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(v || '(left blank)'));
+      if (v) any = true;
+      list.appendChild(li);
+    });
+    if (!any) {
+      list.innerHTML = '';
+      var li = document.createElement('li');
+      li.textContent = 'Nothing written yet — try the first step: what happened?';
+      list.appendChild(li);
+    }
+    out.classList.add('visible');
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  clearBtn.addEventListener('click', function () {
+    form.reset();
+    list.innerHTML = '';
+    out.classList.remove('visible');
+  });
+})();
+</script>
+
+</body>
+</html>

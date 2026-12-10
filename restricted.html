@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restricted — Gate Work · Sidetrack AI Studios</title>
+<meta name="description" content="Sidetrack AI Studios — the creative, research and product studio of Kyle Hinton.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span>Sidetrack</span> AI Studios</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="science.html">Science</a>
+      <a href="fictional-universe.html">Fictional Universe</a>
+      <a href="spiritual.html">Spiritual</a>
+      <a href="psychology.html">Psychology</a>
+      <a href="novelist.html">Novelist</a>
+      <a href="memoirs.html">Memoirs</a>
+      <a href="doctrines.html">Doctrines</a>
+      <a href="library.html">Library</a>
+      <a href="research.html">Research</a>
+      <a href="music-apps.html">Music Apps</a>
+      <a href="restricted.html" aria-current="page">Restricted</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section>
+  <div class="wrap">
+    <div class="restricted" id="restricted">
+      <p class="kicker">Restricted</p>
+      <h2>Gate work</h2>
+      <p>This area is private to the studio owner. It is not shared or sent to anyone — it exists so the owner can open it and show it in person. Entry is by a one-time code, issued to the owner only.</p>
+      <form class="gate-form" id="gate-form">
+        <label for="gate-code">One-time access code</label>
+        <input type="text" id="gate-code" name="code" autocomplete="one-time-code" inputmode="numeric" placeholder="Enter code">
+        <button type="submit">Enter</button>
+      </form>
+      <p class="gate-msg" id="gate-msg" aria-live="polite">This area is not yet active. One-time codes will be issued here when the gate work is ready.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span>Sidetrack</span> AI Studios</a>
+    <p>Created by Kyle Hinton · Perth, Western Australia</p>
+    <p>© 2026 Kyle Hinton. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+// Restricted area — placeholder only. No gate content exists yet.
+(function () {
+  var form = document.getElementById('gate-form');
+  var msg = document.getElementById('gate-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.classList.add('visible');
+    form.reset();
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -100,6 +100,10 @@ img { max-width: 100%; height: auto; display: block; }
   padding-bottom: 2px;
 }
 .main-nav a:hover { border-bottom-color: var(--brass); }
+.main-nav a[aria-current="page"] {
+  border-bottom-color: var(--brass);
+  font-weight: 700;
+}
 
 /* ---------- layout ---------- */
 
