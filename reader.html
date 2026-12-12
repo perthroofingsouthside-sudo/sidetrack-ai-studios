@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read on site · Sidetrack AI Studios</title>
+<meta name="description" content="Sidetrack AI Studios — the creative, research and product studio of Kyle Hinton.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span>Sidetrack</span> AI Studios</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="science.html">Science</a>
+      <a href="fictional-universe.html">Fictional Universe</a>
+      <a href="spiritual.html">Spiritual</a>
+      <a href="psychology.html">Psychology</a>
+      <a href="novelist.html">Novelist</a>
+      <a href="memoirs.html">Memoirs</a>
+      <a href="doctrines.html">Doctrines</a>
+      <a href="library.html" aria-current="page">Library</a>
+      <a href="research.html">Research</a>
+      <a href="music-apps.html">Music Apps</a>
+      <a href="restricted.html">Restricted</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The working library</p>
+    <h2 id="doc-title">Read on site</h2>
+    <p class="lede">Read here on the site, in the order and form it was published.</p>
+    <p><a href="library.html">← Back to the library</a></p>
+    <div id="doc-frame-wrap" style="margin-top:1.4em;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0b0f16;">
+      <iframe id="doc-frame" title="Document reader" style="width:100%;height:82vh;border:0;display:block;"></iframe>
+    </div>
+    <p class="library-note" id="doc-note"></p>
+  </div>
+</section>
+<script>
+(function () {
+  var docs = {
+    'spiritual-physics': { title: 'Spiritual Physics — Chapters 1–77', file: 'docs/spiritual-physics-chapters-combined-1-77.pdf' },
+    'story-bibles-and-canons': { title: 'Story Bibles and Canons', file: 'docs/story-bibles-and-canons-chatgpt-export.pdf' },
+    'saga-story-bible': { title: 'Saga Story Bible — Living Universe Canon', file: 'docs/saga-story-bible-living-universe-canon-6-nov-2026-landscape.pdf' },
+    'soul-dna-code': { title: 'Soul DNA Code — Eighteen Doctrines', file: 'docs/Soul_DNA_Code_Eighteen_Doctrines.pdf' },
+    'primordial-polarity': { title: 'Doctrine of Primordial Polarity', file: 'docs/Doctrine_of_Primordial_Polarity.pdf' },
+    'collective-one-pager': { title: 'Sidetrack Collective — One Pager', file: 'docs/sidetrack-collective-one-pager.pdf' }
+  };
+  var key = new URLSearchParams(window.location.search).get('d');
+  var doc = docs[key];
+  var titleEl = document.getElementById('doc-title');
+  var frame = document.getElementById('doc-frame');
+  var note = document.getElementById('doc-note');
+  if (doc) {
+    titleEl.textContent = doc.title;
+    document.title = doc.title + ' · Sidetrack AI Studios';
+    frame.src = doc.file + '#toolbar=0&navpanes=0';
+  } else {
+    titleEl.textContent = 'Choose a document from the library';
+    document.getElementById('doc-frame-wrap').style.display = 'none';
+    note.textContent = 'Pick a document in the library and it opens here to read.';
+  }
+})();
+</script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="brand"><span>Sidetrack</span> AI Studios</p>
+    <p>Stories, ideas, technology, music.</p>
+  </div>
+</footer>
+
+</body>
+</html>
