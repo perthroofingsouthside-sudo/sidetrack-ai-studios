@@ -20,7 +20,6 @@ Every tab in the top navigation is its own page; clicking a tab loads that page.
 - `research.html` — research catalogue and academic handoff
 - `music-apps.html` — Music Apps & Creative Tools (Pocket Products)
 - `restricted.html` — Restricted area for the owner's gate work (locked door with a one-time code box, placeholder only — no gate content is in this build)
-- `about-me.html` — About Me, in Kyle's own words
 - `mission.html` — Why I Am Here (the mission)
 - `code.html` — Kyle's Code: People and Psyche
 - `quotes.html` — Quotes shortlist (30 verified quotes)
