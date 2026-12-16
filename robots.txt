@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://perthroofingsouthside-sudo.github.io/sidetrack-ai-studios/sitemap.xml
